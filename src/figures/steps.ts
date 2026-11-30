@@ -1,11 +1,12 @@
 
 import { C, el, esc } from "../lib/core";
+import { tr } from "../lib/i18n";
 import { loadDemo, type DemoStep } from "../lib/data";
 
 const KIND: Record<string, string> = {
-  diff: "an edit",
-  full_rewrite: "a rewrite",
-  cross: "a cross of two programs",
+  diff: tr("an edit"),
+  full_rewrite: tr("a rewrite"),
+  cross: tr("a cross of two programs"),
 };
 
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
@@ -45,10 +46,10 @@ function chart(steps: DemoStep[], k: number): string {
     })
     .join("");
   return (
-    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Best score at each record-setting step">` +
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr("Best score at each record-setting step")}">` +
     `<line x1="${L}" x2="${W - R}" y1="${H - B + 6}" y2="${H - B + 6}" style="stroke:${C.rule}"/>` +
-    `<text x="${L}" y="${H - 4}" style="fill:${C.muted}">attempt ${steps[0].it}</text>` +
-    `<text x="${W - R}" y="${H - 4}" text-anchor="end" style="fill:${C.muted}">attempt ${steps[steps.length - 1].it}</text>` +
+    `<text x="${L}" y="${H - 4}" style="fill:${C.muted}">${tr("attempt {0}", steps[0].it)}</text>` +
+    `<text x="${W - R}" y="${H - 4}" text-anchor="end" style="fill:${C.muted}">${tr("attempt {0}", steps[steps.length - 1].it)}</text>` +
     `<path d="${d}" fill="none" style="stroke:${C.accent}" stroke-width="1.6"/>` +
     dots +
     `</svg>`
@@ -63,8 +64,8 @@ export async function mount(): Promise<void> {
   root.innerHTML =
     `<div class="fig stp-chart"></div>` +
     `<div class="stp-card"></div>` +
-    `<div class="stp-nav"><button class="playb" type="button" data-go="-1">← Previous</button>` +
-    `<span class="num"></span><button class="playb" type="button" data-go="1">Next →</button></div>`;
+    `<div class="stp-nav"><button class="playb" type="button" data-go="-1">${tr("← Previous")}</button>` +
+    `<span class="num"></span><button class="playb" type="button" data-go="1">${tr("Next →")}</button></div>`;
   const chartEl = root.querySelector<HTMLElement>(".stp-chart")!;
   const card = root.querySelector<HTMLElement>(".stp-card")!;
   const count = root.querySelector<HTMLElement>(".stp-nav .num")!;
@@ -81,14 +82,14 @@ export async function mount(): Promise<void> {
     const del = s.diff.filter(([t]) => t === "r").length;
     chartEl.innerHTML = chart(steps, k);
     card.innerHTML =
-      `<p class="stp-meta">Attempt ${s.it} · ${esc(KIND[s.op] ?? s.op)}</p>` +
+      `<p class="stp-meta">${tr("Attempt {0}", s.it)} · ${esc(KIND[s.op] ?? s.op)}</p>` +
       `<p class="sc-big"><span class="sc-from">${s.before.toFixed(dp)}</span><span class="sc-arrow">→</span>` +
       `<span class="sc-to" style="color:${C.accent}">${s.score.toFixed(dp)}</span></p>` +
       `<p class="stp-gain">+${fmtGain(gain)}</p>` +
-      `<p class="stp-why"><span>Why the model tried it, in its own words</span>${esc(s.idea)}${/[.!?)]$/.test(s.idea.trim()) ? "" : "…"}</p>` +
-      `<details class="stp-code"><summary>The code change <span class="up">+${add}</span> <span class="down">−${del}</span> lines</summary>` +
+      `<p class="stp-why"><span>${tr("Why the model tried it, in its own words")}</span>${esc(s.idea)}${/[.!?)]$/.test(s.idea.trim()) ? "" : "…"}</p>` +
+      `<details class="stp-code"><summary>${tr("The code change")} <span class="up">+${add}</span> <span class="down">−${del}</span> ${tr("lines")}</summary>` +
       `<pre class="diff">${s.diff.map(([t, line]) => `<span class="${t}">${esc((prefix[t] ?? "  ") + line)}</span>`).join("")}</pre></details>`;
-    count.textContent = `${k + 1} of ${steps.length}`;
+    count.textContent = tr("{0} of {1}", k + 1, steps.length);
     root.querySelectorAll<HTMLButtonElement>("[data-go]").forEach((b) => {
       b.disabled = (b.dataset.go === "-1" && k === 0) || (b.dataset.go === "1" && k === steps.length - 1);
     });

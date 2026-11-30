@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 
 export const C = {
   bg: "var(--fig-bg)",
@@ -37,13 +38,13 @@ export function demeColor(i: number | null | undefined): string {
 }
 
 export const OP_NAMES: Record<string, string> = {
-  diff: "diff",
-  full_rewrite: "rewrite",
-  cross: "cross",
-  idea: "idea",
-  error_repair: "repair",
-  fix: "repair",
-  seed: "seed",
+  diff: tr("diff"),
+  full_rewrite: tr("rewrite"),
+  cross: tr("cross"),
+  idea: tr("idea"),
+  error_repair: tr("repair"),
+  fix: tr("repair"),
+  seed: tr("seed"),
 };
 export const OP_COLORS: Record<string, string> = {
   diff: "#3A6EA5",

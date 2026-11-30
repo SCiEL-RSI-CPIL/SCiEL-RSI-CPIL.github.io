@@ -11,10 +11,12 @@ import "../styles/tokens.css";
 import "../styles/site.css";
 import "../styles/figures.css";
 
+import Lang from "../components/Lang.astro";
 import Masthead from "../components/Masthead.astro";
 import TocRail from "../components/TocRail.astro";
 import Article from "../content/article.mdx";
 import { SITE, AUTHORS } from "../data/site";
+import { LOCALES } from "../data/locales";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -41,6 +43,8 @@ const jsonLd = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={SITE.url} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l.code} href={new URL(l.path, SITE.url).href} />)}
+    <link rel="alternate" hreflang="x-default" href={SITE.url} />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content={SITE.shortTitle} />
     <meta property="og:title" content={SITE.title} />
@@ -59,6 +63,8 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip" href="#idea">Skip to content</a>
+
+    <Lang />
 
     <Masthead />
 

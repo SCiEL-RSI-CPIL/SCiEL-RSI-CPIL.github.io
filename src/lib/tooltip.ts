@@ -1,5 +1,6 @@
 
 import { demeName } from "../data/names";
+import { tr } from "./i18n";
 import { programsById, type Program, type Run } from "./data";
 import { esc, f4, opName } from "./core";
 
@@ -11,12 +12,12 @@ export function tipFor(tip: HTMLElement, p: Program | undefined): void {
   const [, parent, deme, gen, score, , attempt, op, idea] = p;
   const meta = [
     demeName(deme),
-    `generation ${gen}`,
-    parent ? opName(op) : "seed",
-    attempt != null ? `attempt ${attempt}` : "",
+    tr("generation {0}", gen),
+    parent ? opName(op) : tr("seed"),
+    attempt != null ? tr("attempt {0}", attempt) : "",
   ].filter(Boolean);
   tip.innerHTML =
-    `<div class="t-n">${score != null ? f4(score) : "no score"}</div>` +
+    `<div class="t-n">${score != null ? f4(score) : tr("no score")}</div>` +
     `<div class="t-m">${meta.join(" · ")}</div>` +
     (idea ? `<div class="t-i">${esc(idea)}</div>` : "");
   tip.hidden = false;

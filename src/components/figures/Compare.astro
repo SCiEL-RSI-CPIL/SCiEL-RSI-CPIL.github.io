@@ -6,22 +6,20 @@ import Figure from "../Figure.astro";
   stage
   class="no-mobile"
   title="Four ways to search the same landscape"
-  sub="A toy task, the same budget of 200 evaluations for each. Height is the score; the glowing line marks where solutions are valid; the white dot is the starting program and the glow on the peak is the best known value."
+  sub="One real problem, the signed third autocorrelation constant, and the same number of evaluations for each way. The surface is built from every program our runs wrote for it: where a program stands is how its solution behaves, how high is its score. The white dot is the starting program and the glow is the best program found."
 >
   <Fragment slot="controls">
-    <span class="ctl"><span class="seglab">SCiEL uses</span>
-    <div class="seg chips" id="mcomp"><button data-c="policy" class="on">Learned policy</button><button data-c="world" class="on">World model</button><button data-c="culture" class="on">Culture</button><button data-c="research" class="on">Research cells</button></div></span>
+    <span class="ctl"><span class="seglab">Trial</span>
+    <div class="seg chips" id="mcomp"></div></span>
   </Fragment>
   <div id="mech3d" class="three"><canvas id="cmech"></canvas><div class="ov" id="ovmech"></div></div>
   <div class="racebar"><button class="playb" id="mplay" type="button" data-state="play" aria-label="Play">Play</button><input class="rng" type="range" id="mT" min="0" max="200" step="1" value="200" aria-label="Evaluation" /><span class="num" id="mTv"></span></div>
   <div class="legend">
-    <span><i style="background:#3A6EA5"></i><i style="background:#D0702F;margin-left:-3px"></i><i style="background:#3F8F5C;margin-left:-3px"></i>demes or climbers</span>
-    <span><i class="ln" style="background:var(--fig-ink2)"></i>accepted step</span>
-    <span>halo: where the policy proposes next</span>
-    <span><i style="background:transparent;border:1.5px solid var(--fig-muted)"></i>screened out by the world model</span>
-    <span><i class="ln" style="background:var(--fig-chord)"></i>culture, adopted after a trial</span>
-    <span><i class="dash"></i>culture, rejected</span>
-    <span><i class="ln" style="background:#6E5BB5"></i>research probe</span>
+    <span><i style="background:#3A6EA5"></i><i style="background:#D0702F;margin-left:-3px"></i><i style="background:#3F8F5C;margin-left:-3px"></i>the three demes of a run</span>
+    <span><i class="ln" style="background:var(--fig-ink2)"></i>a step that raised its deme's best</span>
+    <span><i style="background:var(--fig-muted);opacity:.5"></i>a program that did not</span>
+    <span><i class="ln" style="background:var(--fig-chord)"></i>inherited: the best program of an earlier run, rewritten for this problem</span>
+    <span><i class="ln" style="background:#1A9BB5"></i>edge of where programs have been written</span>
   </div>
   <div class="mcompare real">
     <span class="hd">Measured on real runs</span><span class="hd">effect</span><span class="hd" style="text-align:right">evidence</span>
@@ -30,14 +28,16 @@ import Figure from "../Figure.astro";
     <span class="s"><b>Engine-side repair, on vs off</b></span><div class="b"><i style="width:78%;background:var(--film-blue)"></i><em>wasted calls 57% → 10%</em></div><span class="n">4 of 4 paired runs, variance 14× lower</span>
     <span class="s"><b>Diversity stack, on vs off</b></span><div class="b"><i style="width:45%;background:var(--film-blue)"></i><em>+27% diversity</em></div><span class="n">4 of 4 paired runs</span>
     <span class="s"><b>Culture: a finding from another deme</b></span><div class="b"><i style="width:25%;background:var(--film-blue)"></i><em>+7.5 pts success</em></div><span class="n">randomised in-run, 1,022 decisions, 31 runs</span>
+    <span class="s"><b>Inheritance: a run that inherits vs a cold run</b></span><div class="b"><i style="width:75%;background:var(--film-blue)"></i><em>ahead in 41 of 55</em></div><span class="n">Claude Haiku 5.5, five problems, paired runs, p &lt; 0.001</span>
+    <span class="s"><b>A chain of runs vs the same runs made independently</b></span><div class="b"><i style="width:76%;background:var(--film-blue)"></i><em>starts ahead in 34 of 45</em></div><span class="n">paired runs, p &lt; 0.001</span>
   </div>
   <Fragment slot="caption">
-    <b>Figure 7.</b> <b>Only SCiEL chains steps and shares them.</b> <b>One call</b> samples edits of the starting program independently.
-    <b>One climber</b> keeps a single line and accepts improvements. <b>Swarm</b> runs five such lines that share nothing.
-    <b>SCiEL</b> runs five demes with a learned proposal policy (the halo around each head), a world model that screens
-    proposals before they cost an evaluation (hollow rings), culture that moves a lagging deme to the leader after a
-    trial (crimson arcs), and research cells that probe far away when a line stalls (violet arcs). The landscape is an
-    illustration on a toy task; the table under it is measured on real runs, with paired runs or an in-run randomised
-    test for each row.
+    <b>Figure 7.</b> <b>A run that inherits starts where a cold run is still climbing.</b> <b>The model alone</b> is
+    asked for a first program again and again, and no answer builds on another. <b>A cold run</b> starts three demes
+    from the seed program and builds on its successes. <b>An heir of independent runs</b> and <b>an heir of a chain</b>
+    start from the best programs of earlier runs on other problems, rewritten for this one (crimson arcs), and search
+    from there. Every trial is real: runs started at the same moment with the same budget, with Claude Haiku 5.5 as the
+    frozen model, and the first panel collects first programs of cold runs. The buttons step through all nine trials.
+    The table under the figure is measured on real runs, with paired runs or an in-run randomised test for each row.
   </Fragment>
 </Figure>

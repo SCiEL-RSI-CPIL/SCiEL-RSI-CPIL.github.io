@@ -1,0 +1,13 @@
+---
+import Figure from "../Figure.astro";
+---
+<Figure width="col">
+  <div class="fig" id="lineage"></div>
+  <Fragment slot="caption">
+    <b>Figure 9.</b> Inheritance between runs on five problems, with Claude Haiku 5.5 as the frozen model: 165 runs and
+    660 transfers of a best program to a new problem. <b>Top:</b> pairs of runs in which the first is ahead of the
+    second. <b>Bottom:</b> each point is one pair of runs on the same problem, one that inherited and one cold; across
+    is how far the first ended ahead, up is how far its best program put the next run ahead on a different problem.
+    One digit is a ten times smaller gap to the best known value. Each of the four results has p &lt; 0.001.
+  </Fragment>
+</Figure>

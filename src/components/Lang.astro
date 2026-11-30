@@ -1,0 +1,8 @@
+---
+import { LOCALES } from "../data/locales";
+---
+<nav class="lang" aria-label="Language" translate="no">
+  {LOCALES.map((l) => (
+    <a href={l.path} hreflang={l.code} lang={l.code} aria-current={l.code === "en" ? "page" : undefined}>{l.label}</a>
+  ))}
+</nav>

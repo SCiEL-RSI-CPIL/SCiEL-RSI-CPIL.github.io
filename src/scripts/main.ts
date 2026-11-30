@@ -12,7 +12,9 @@ const FIGURES: [string, Loader][] = [
   ["steps", () => import("../figures/steps")],
   ["cost", () => import("../figures/cost")],
   ["ctest", () => import("../figures/culture")],
+  ["lineage", () => import("../figures/lineage")],
   ["edits", () => import("../figures/progress")],
+  ["headstart", () => import("../figures/headstart")],
 ];
 
 function mountLazily(): void {

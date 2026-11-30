@@ -110,6 +110,36 @@ export interface Overview {
   runs: Record<string, RunSummary>;
 }
 
+export interface LineageTest {
+  n: number;
+  ahead: number;
+  digits: number;
+}
+
+export interface Lineage {
+  runs: number;
+  ports: number;
+  heir: LineageTest;
+  handed: LineageTest;
+  chain: LineageTest;
+  slope: number;
+  intercept: number;
+  pairs: [number, number][];
+  start: [string, number, number][];
+}
+
+export type Journey = [number, "step" | "port", number, number, number, number, number, number, number][];
+
+export interface Landscape {
+  n: number;
+  surface: number[];
+  seed: [number, number];
+  summit: [number, number];
+  programs: number;
+  typical: number;
+  trials: { budget: number; ways: Record<"alone" | "cold" | "pool" | "chain", Journey> }[];
+}
+
 export interface DemoStep {
   it: number;
   before: number;
@@ -142,6 +172,8 @@ function getJSON<T>(path: string): Promise<T> {
 
 export const loadOverview = () => getJSON<Overview>("data/overview.json");
 export const loadDemo = () => getJSON<Demo>("data/demo.json");
+export const loadLineage = () => getJSON<Lineage>("data/lineage.json");
+export const loadLandscape = () => getJSON<Landscape>("data/landscape.json");
 
 const runCache = new Map<string, Promise<Run>>();
 export function loadRun(id: string): Promise<Run> {

@@ -1,11 +1,12 @@
+import { tr } from "../lib/i18n";
 
 export const ARENA_URL = "https://research-arena.small-pine-3af7.workers.dev/experiments";
 
 export type TaskKey = "autocorrelation" | "circles";
 
 export const TASK_NAMES: Record<TaskKey, string> = {
-  autocorrelation: "Autocorrelation",
-  circles: "Circle packing",
+  autocorrelation: tr("Autocorrelation"),
+  circles: tr("Circle packing"),
 };
 
 export interface RunMeta {
@@ -38,7 +39,7 @@ export function runName(id: string): string {
 }
 
 export function demeName(index: number): string {
-  return `Deme ${index + 1}`;
+  return tr("Deme {0}", index + 1);
 }
 
 export function sortRuns(ids: readonly string[]): string[] {

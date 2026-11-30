@@ -1,3 +1,4 @@
+import { tr } from "../lib/i18n";
 
 const fmt = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
@@ -142,7 +143,7 @@ export async function initFilm(): Promise<void> {
     bar.setAttribute("aria-valuenow", t.toFixed(1));
     time.textContent = `${fmt(t)} / ${fmt(total)}`;
     root.classList.toggle("playing", !src.paused());
-    play.setAttribute("aria-label", src.paused() ? "Play" : "Pause");
+    play.setAttribute("aria-label", src.paused() ? tr("Play") : tr("Pause"));
   };
   const sync = () => (wanted && visible ? src.play() : src.pause());
   const seek = (t: number, start = false) => {

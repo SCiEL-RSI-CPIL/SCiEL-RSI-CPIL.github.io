@@ -1,5 +1,6 @@
 
 import { C, demeColor, el, esc, f4, isVisible, prefersReducedMotion } from "../lib/core";
+import { tr } from "../lib/i18n";
 import { loadOverview, loadRun, programsById, type Run } from "../lib/data";
 import { hover } from "../lib/tooltip";
 import { demeName } from "../data/names";
@@ -26,7 +27,7 @@ export function diskSvg(r: Run, S: number, tmax: number | null = null): string {
   };
 
   const s = [
-    `<svg viewBox="${-pad} ${-pad} ${S + 2 * pad} ${S + 2 * pad}" role="img" aria-label="Culture disk">`,
+    `<svg viewBox="${-pad} ${-pad} ${S + 2 * pad} ${S + 2 * pad}" role="img" aria-label="${tr("Culture disk")}">`,
     `<circle cx="${S / 2}" cy="${S / 2}" r="${S / 2}" style="fill:${C.panel};stroke:${C.rule}"/>`,
   ];
   for (const g of [1, 3, 6]) {
@@ -78,12 +79,12 @@ export function diskSvg(r: Run, S: number, tmax: number | null = null): string {
     const lft = bx < S / 2;
     s.push(
       `<circle cx="${bx.toFixed(1)}" cy="${byy.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" style="stroke:${C.ink}" stroke-width="1.2"/>` +
-        `<text x="${(bx + (lft ? rr + 6 : -rr - 6)).toFixed(1)}" y="${(byy + 4).toFixed(1)}" style="fill:${C.ink}" font-size="${(S / 48).toFixed(1)}" font-weight="600" text-anchor="${lft ? "start" : "end"}">best ${f4(bs)}</text>`,
+        `<text x="${(bx + (lft ? rr + 6 : -rr - 6)).toFixed(1)}" y="${(byy + 4).toFixed(1)}" style="fill:${C.ink}" font-size="${(S / 48).toFixed(1)}" font-weight="600" text-anchor="${lft ? "start" : "end"}">${tr("best {0}", f4(bs))}</text>`,
     );
   }
   s.push(
     `<circle cx="${S / 2}" cy="${S / 2}" r="2.5" style="fill:${C.ink}"/>` +
-      `<text x="${S / 2 + 6}" y="${S / 2 + 14}" style="fill:${C.faint}" font-size="${(S / 60).toFixed(1)}">seed</text>`,
+      `<text x="${S / 2 + 6}" y="${S / 2 + 14}" style="fill:${C.faint}" font-size="${(S / 60).toFixed(1)}">${tr("seed")}</text>`,
   );
   for (const i of m.texts) {
     const d = demeIndexOfLabel(i.s);
@@ -158,7 +159,7 @@ export async function mount(): Promise<void> {
 
   const info = (d: number | null): string => {
     if (d == null) {
-      return `All ${demes.length} demes: ${r.programs.length} programs, ${m.chords.length} findings passed between demes.`;
+      return tr("All {0} demes: {1} programs, {2} findings passed between demes.", demes.length, r.programs.length, m.chords.length);
     }
     const ps = r.programs.filter((p) => p[2] === d);
     const b = Math.max(...ps.map((p) => p[4] ?? -Infinity));
@@ -166,14 +167,14 @@ export async function mount(): Promise<void> {
     const got = m.chords.filter((c) => by.get(c.to)?.[2] === d);
     const helped = got.filter((c) => c.rose).length;
     return (
-      `<b style="color:${demeColor(d)}">${esc(demeName(d))}</b>: ${ps.length} programs, best ${f4(b)}. ` +
-      `Sent ${sent} finding${sent === 1 ? "" : "s"}; received ${got.length}` +
-      (got.length ? `, ${helped} of which helped.` : ".")
+      `<b style="color:${demeColor(d)}">${esc(demeName(d))}</b>: ${tr("{0} programs, best {1}.", ps.length, f4(b))} ` +
+      (sent === 1 ? tr("Sent {0} finding; received {1}", sent, got.length) : tr("Sent {0} findings; received {1}", sent, got.length)) +
+      (got.length ? tr(", {0} of which helped.", helped) : ".")
     );
   };
   const chips = el("hero-chips");
   chips.innerHTML =
-    `<button type="button" data-k="all" class="on">All</button>` +
+    `<button type="button" data-k="all" class="on">${tr("All")}</button>` +
     demes.map((d) => `<button type="button" data-k="${d}"><i style="background:${demeColor(d)}"></i>${esc(demeName(d))}</button>`).join("");
   const line = el("hero-info");
   let cur: number | null = null;
@@ -192,12 +193,12 @@ export async function mount(): Promise<void> {
     svg = disk.querySelector("svg")!;
     focusDeme(svg, cur);
     range.value = String(t);
-    label.textContent = `attempt ${t} of ${T}`;
+    label.textContent = tr("attempt {0} of {1}", t, T);
   };
   let playing = !prefersReducedMotion();
   let t = playing ? 0 : T;
   let last = 0;
-  const setBtn = () => { btn.textContent = playing ? "Pause" : t >= T ? "Replay" : "Play"; btn.dataset.state = playing ? "pause" : t >= T ? "replay" : "play"; btn.setAttribute("aria-label", btn.textContent); };
+  const setBtn = () => { btn.textContent = playing ? tr("Pause") : t >= T ? tr("Replay") : tr("Play"); btn.dataset.state = playing ? "pause" : t >= T ? "replay" : "play"; btn.setAttribute("aria-label", btn.textContent); };
   btn.addEventListener("click", () => {
     playing = !playing;
     if (playing && t >= T) t = 0;

@@ -1,10 +1,11 @@
+import { tr } from "../lib/i18n";
 
 
 function copy(button: HTMLButtonElement, text: string): void {
   if (!navigator.clipboard) return;
   navigator.clipboard.writeText(text).then(() => {
     const was = button.textContent;
-    button.textContent = "Copied";
+    button.textContent = tr("Copied");
     setTimeout(() => {
       button.textContent = was;
     }, 1400);
@@ -118,7 +119,40 @@ function terms(): void {
   });
 }
 
+const PLACE = "sciel-place";
+
+function blocks(): Element[] {
+  return [...document.querySelectorAll("header.masthead, main.article > *, footer.site")];
+}
+
+function restorePlace(): void {
+  const saved = sessionStorage.getItem(PLACE);
+  if (!saved) return;
+  sessionStorage.removeItem(PLACE);
+  const [index, part] = JSON.parse(saved) as [number, number];
+  const go = () => {
+    const box = blocks()[index]?.getBoundingClientRect();
+    if (box) window.scrollTo({ top: window.scrollY + box.top + part * box.height, behavior: "instant" });
+  };
+  go();
+  window.addEventListener("load", go, { once: true });
+}
+
+function languageLinks(): void {
+  restorePlace();
+  document.querySelectorAll<HTMLAnchorElement>(".lang a").forEach((a) => {
+    a.addEventListener("click", () => {
+      const list = blocks();
+      const index = list.findIndex((el) => el.getBoundingClientRect().bottom > 0);
+      if (index < 0) return;
+      const box = list[index].getBoundingClientRect();
+      sessionStorage.setItem(PLACE, JSON.stringify([index, box.height ? -box.top / box.height : 0]));
+    });
+  });
+}
+
 export function initChrome(): void {
+  languageLinks();
   copyButtons();
   terms();
   clips();

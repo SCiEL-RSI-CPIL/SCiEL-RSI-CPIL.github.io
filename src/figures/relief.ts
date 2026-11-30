@@ -1,5 +1,6 @@
 
 import * as THREE from "three";
+import { tr } from "../lib/i18n";
 import { C, cssColor, demeColor, dig, el, esc, f4, isVisible, prefersReducedMotion, sup } from "../lib/core";
 import { loadRun, programsById, type Program, type Run } from "../lib/data";
 import { currentRunId, onRunChange } from "../lib/run-state";
@@ -35,10 +36,10 @@ const VIEWS = {
 type View = keyof typeof VIEWS;
 
 const AXN: Record<AxesMode, [string, string] | null> = {
-  code: ["code, component 1", "code, component 2"],
+  code: [tr("code, component 1"), tr("code, component 2")],
   landscape: null,
-  disk: ["culture disk", "sector = deme · radius = generation"],
-  time: ["attempt", "deme"],
+  disk: [tr("culture disk"), tr("sector = deme · radius = generation")],
+  time: [tr("attempt"), tr("deme")],
 };
 
 function coordsFor(r: Run, m: AxesMode): Record<string, [number, number]> {
@@ -338,8 +339,8 @@ export async function mount(): Promise<void> {
         .sort((a, b) => a - b)
         .map((k) => `<span><i style="background:${demeColor(k)}"></i>${demeName(k)}</span>`)
         .join("") +
-      `<span><i class="ln" style="background:${C.ink2}"></i>edit, parent to child</span>` +
-      `<span><i class="ln" style="background:${C.ink}"></i>records</span>` +
+      `<span><i class="ln" style="background:${C.ink2}"></i>${tr("edit, parent to child")}</span>` +
+      `<span><i class="ln" style="background:${C.ink}"></i>${tr("records")}</span>` +
       (amode === "code" && r.codecap ? `<span>${esc(r.codecap)}</span>` : "");
   }
 

@@ -10,7 +10,7 @@ export const SECTIONS: Section[] = [
   { id: "steering", title: "The run's own experience steers the next attempt", short: "Learned steering" },
   { id: "results", title: "Recent results", short: "Recent results" },
   { id: "why", title: "Why a population with culture?", short: "Why a population with culture?" },
-  { id: "culture", title: "A finding from another group raises the chance an edit helps from 54% to 62%", short: "Does culture help?" },
+  { id: "culture", title: "What a run keeps improves its next edit, and what it hands on improves the next run", short: "Does culture help?" },
   { id: "top", title: "Near the best program most edits stop helping, and that is where the budget goes", short: "Why the last digits are hard" },
   { id: "limits", title: "Limits and future work", short: "Limits and future work" },
   { id: "related", title: "Related work", short: "Related work" },

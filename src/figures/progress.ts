@@ -1,5 +1,6 @@
 
 import { C, el, esc } from "../lib/core";
+import { tr } from "../lib/i18n";
 import { loadOverview } from "../lib/data";
 import { runName, sortRuns } from "../data/names";
 
@@ -26,6 +27,6 @@ export async function mount(): Promise<void> {
   });
   el("edits").innerHTML =
     `<div class="stat-cards three">${cards.join("")}</div>` +
-    `<div class="hb"><p class="hb-key" style="margin:12px 0 0"><span><i style="background:${C.ruleStrong}"></i>all edits</span>` +
-    `<span><i style="background:${C.accent}"></i>edits starting near the run's best</span></p></div>`;
+    `<div class="hb"><p class="hb-key" style="margin:12px 0 0"><span><i style="background:${C.ruleStrong}"></i>${tr("all edits")}</span>` +
+    `<span><i style="background:${C.accent}"></i>${tr("edits starting near the run's best")}</span></p></div>`;
 }

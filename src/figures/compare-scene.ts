@@ -1,8 +1,9 @@
 
 import * as THREE from "three";
+import { tr } from "../lib/i18n";
 import { C, cssColor, el } from "../lib/core";
 import { demeName } from "../data/names";
-import { createRenderer, discTexture, glowTexture, ringTexture, type Mode, type Pt, type World } from "./world";
+import { createRenderer, discTexture, glowTexture, type Pt, type Way, type World } from "./world";
 
 export interface MLabel {
   pi: number;
@@ -18,12 +19,13 @@ export interface Spherical {
   r: number;
 }
 
-export const MCOL0 = ["#3A6EA5", "#D0702F", "#3F8F5C", "#A63D3D", "#6E5BB5"];
-export const MODES: [Mode, string][] = [
-  ["bestn", "One call · best of N"],
-  ["climber", "One climber"],
-  ["swarm", "Swarm"],
-  ["sciel", "SCiEL"],
+export const MCOL0 = ["#3A6EA5", "#D0702F", "#3F8F5C"];
+export const INHERITED = 0xa63d3d;
+export const WAYS: [Way, string][] = [
+  ["alone", tr("The model alone · best of N")],
+  ["cold", tr("A cold run")],
+  ["pool", tr("An heir of independent runs")],
+  ["chain", tr("An heir of a chain")],
 ];
 
 export function mechanismScene(WD: World) {
@@ -66,7 +68,7 @@ export function mechanismScene(WD: World) {
   const at = (p: Pt, lift?: number) => new THREE.Vector3(X(p[0]), Hh(WD.f(p[0], p[1])) + (lift || 0.35), Z(p[1]));
 
   ovm.innerHTML = "";
-  const panels = MODES.map((m) => {
+  const panels = WAYS.map((m) => {
     const d = document.createElement("div");
     d.className = "mpanel";
     d.innerHTML = `<div class="mt">${m[1]}</div><div class="mb"></div>`;
@@ -115,7 +117,7 @@ export function mechanismScene(WD: World) {
     for (let i = 0; i <= N; i++) {
       const x = -1 + (2 * i) / N;
       const y = -1 + (2 * j) / N;
-      const ok = WD.feasible(x, y);
+      const ok = WD.explored(x, y);
       const v = WD.f(x, y);
       vals.push(ok ? v : -1);
       const c = ok ? LOW.clone().lerp(HIGH, Math.pow(Math.floor(v * 14) / 14, 1.15)) : OFF;
@@ -174,7 +176,6 @@ export function mechanismScene(WD: World) {
 
   const glowT = glowTexture();
   const discT = discTexture();
-  const ringT = ringTexture();
   const sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: new THREE.Color(cssColor(C.ink)), transparent: true, opacity: 0.15, depthWrite: false }));
   sm.position.copy(at(WD.summit, 0.8));
   sm.scale.set(11, 11, 1);
@@ -187,25 +188,14 @@ export function mechanismScene(WD: World) {
   sc.add(sd);
 
   for (const pi of [0, 1, 2, 3]) {
-    mlab(pi, "seed", "mlab", C.ink2).p.copy(at(WD.seed, 3));
-    mlab(pi, "best known", "mlab", C.ink).p.copy(at(WD.summit, 5));
+    mlab(pi, tr("seed program"), "mlab", C.ink2).p.copy(at(WD.seed, 3));
+    mlab(pi, tr("best found"), "mlab", C.ink).p.copy(at(WD.summit, 5));
   }
-  mlab(0, "feasible set F", "mlab land", "#1A9BB5").p.copy(at([-0.9, 0.62], 1.5));
-  mlab(0, "constraint: no solutions here", "mlab land", "#1A9BB5").p.copy(new THREE.Vector3(X(0.08), 1.6, Z(0.1)));
-  mlab(0, "local bump: a trap", "mlab land", "#5b7fc4").p.copy(at([0.02, -0.4], 2.4));
-  mlab(0, "narrow ridge to the summit", "mlab land", "#5b7fc4").p.copy(at([0.6, 0.52], 2.6));
-  const heads5 = [0, 1, 2, 3, 4];
+  const heads = (pi: number) => MCOL0.map((color, i) => mlab(pi, demeName(i), "mlab sm", color));
   const DL = {
-    bestn: { best: mlab(0, "best sample", "mlab", C.ink) },
-    climber: { head: mlab(1, "climber", "mlab", C.ink) },
-    swarm: { heads: heads5.map((i) => mlab(2, `climber ${i + 1}`, "mlab sm", MCOL0[i])) },
-    sciel: {
-      heads: heads5.map((i) => mlab(3, demeName(i), "mlab sm", MCOL0[i])),
-      chord: mlab(3, "culture: moved to the leader", "mlab", "#A63D3D"),
-      screen: mlab(3, "screened before evaluation", "mlab opt", C.muted),
-      jump: mlab(3, "research probe", "mlab", "#6E5BB5"),
-      policy: mlab(3, "policy: where to propose next", "mlab opt", C.ink2),
-    },
+    best: mlab(0, tr("best answer"), "mlab", C.ink),
+    heads: [[], heads(1), heads(2), heads(3)],
+    inherited: [null, null, mlab(2, tr("inherited from independent runs"), "mlab", "#A63D3D"), mlab(3, tr("inherited from the chain"), "mlab", "#A63D3D")],
   };
-  return { wrap, cv, ovm, rd, sc, cam, XL, sp, gl, dim, cols, plc, at, panels, MLAB, discT, ringT, DL };
+  return { wrap, cv, ovm, rd, sc, cam, sp, gl, dim, cols, plc, at, panels, MLAB, discT, DL };
 }
