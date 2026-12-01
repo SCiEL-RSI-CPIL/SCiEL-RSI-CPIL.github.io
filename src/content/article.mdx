@@ -142,7 +142,7 @@ All three tests come out on the side of recursion. An heir ends ahead of the col
 
 <Sec id="limits" />
 
-- **Culture into weights.** Today SCiEL keeps what it learns outside the model, in prompts, tools and policies. Next, we want to put it into the model itself. Every run already records what this needs: each attempt and its outcome, the findings that passed their tests, and the methods that worked. We collect these records to fine-tune small models cheaply. To do this, we pair SCiEL with DeltaServe (<a class="cite" href="#ref-22">Chen et al., 2026</a>), which trains and serves LoRA adapters in the same inference engine while a run is going. The records we have collected so far are on the [results page](https://sciel-cpil.github.io/sciel-results/) and in the [Empira arena](https://research-arena.small-pine-3af7.workers.dev/experiments).
+- **Culture into weights.** Today SCiEL keeps what it learns outside the model, in prompts, tools and policies. Next, we want to put it into the model itself. Every run already records what this needs: each attempt and its outcome, the findings that passed their tests, and the methods that worked. We collect these records to fine-tune small models cheaply. To do this, we pair SCiEL with DeltaServe (<a class="cite" href="#ref-22">Chen et al., 2026</a>), which trains and serves LoRA adapters in the same inference engine while a run is going. The records we have collected so far are on the [results page](https://sciel-cpil.github.io/sciel-results/) and in the [Empira arena](https://sciel-rsi-cpil.github.io/empira/experiments/).
 - **More backends.** Most runs use a relatively small open model, Qwen3.8-27B served locally, and only occasionally a frontier model through a subscription. We plan to widen the set of backends and compare them under one protocol.
 - **Beyond exact checkers.** Today SCiEL works on problems where a program can be scored exactly and cheaply, such as packings, bounds and codes. Next, we want it to work on real data, where a score is noisy or expensive to compute; we are building the first such tasks now.
 
@@ -196,7 +196,7 @@ All three tests come out on the side of recursion. An heir ends ahead of the col
     <tbody>
       <tr><td><a href="https://github.com/SCiEL-RSI-CPIL/sciel-rsi-framework">sciel-rsi-framework</a></td><td>The code: engine, world model, step policy, research cells, culture across runs.</td></tr>
       <tr><td><a href="https://sciel-cpil.github.io/sciel-results/">Results page</a></td><td>2,011 runs on 236 task families, the best value each reached and its literature reference (data of 10 November 2026).</td></tr>
-      <tr><td><a href="https://research-arena.small-pine-3af7.workers.dev/experiments">Empira arena</a></td><td>The runs behind Figures 1, 2, 5, 8 and 9, with every attempt.</td></tr>
+      <tr><td><a href="https://sciel-rsi-cpil.github.io/empira/experiments/">Empira arena</a></td><td>The runs behind Figures 1, 2, 5, 8 and 9, with every attempt.</td></tr>
       <tr><td><a href="https://github.com/teorth/optimizationproblems/pull/248">teorth/optimizationproblems #248</a></td><td>The C<sub>1d</sub> bound as merged, with the verification method; certificate archived at Zenodo, <a href="https://doi.org/10.5281/zenodo.23541324">10.5281/zenodo.23541324</a> (files on request).</td></tr>
       <tr><td><a href="/data/overview.json">overview.json</a></td><td>The aggregates drawn on this page, including the randomised culture test.</td></tr>
     </tbody>

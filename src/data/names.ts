@@ -1,6 +1,6 @@
 import { tr } from "../lib/i18n";
 
-export const ARENA_URL = "https://research-arena.small-pine-3af7.workers.dev/experiments";
+export const ARENA_URL = "https://sciel-rsi-cpil.github.io/empira/experiments/";
 
 export type TaskKey = "autocorrelation" | "circles";
 
