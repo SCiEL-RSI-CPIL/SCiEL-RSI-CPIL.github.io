@@ -3109,3 +3109,6 @@ html:lang(ru) .article table.results-t td.area {
 html:lang(ru) .article table.results-t td.prev {
   min-width: 350px;
 }
+
+.results-t img.thumb { display: block; width: 120px; height: 90px; object-fit: contain; margin: 0 0 6px; }
+@media (max-width: 720px) { .results-t img.thumb { width: 80px; height: 60px; margin-bottom: 4px; } }
